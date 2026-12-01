@@ -1,0 +1,9 @@
+*
+!*/
+!*.c
+!*.h
+!*.conf
+!Makefile
+!*.md
+!*.gif
+!.gitignore
