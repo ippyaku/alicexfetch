@@ -29,7 +29,7 @@ void KERNELfetch() {
         FILE *kernel = fopen("/proc/sys/kernel/osrelease", "r");
             if (kernel == NULL) return;
         if (fgets(KRNLine, sizeof(KRNLine), kernel) != NULL) {
-        printf(CLR_KEY " KernelCORE:" CLR_RESET " %s", KRNLine);
+        printf(CLR_KEY " KernelCORE:" CLR_RESET " %s\n", KRNLine);
 
         }
     fclose(kernel);
@@ -114,4 +114,3 @@ void GPUFetch() {
 }
 pci_cleanup(pacc);
 }
-
