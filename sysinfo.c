@@ -25,11 +25,11 @@ void OSfetch() {
 }
 
 void KERNELfetch() {
-        char KRNLine[20];
+        char KRNLine[30];
         FILE *kernel = fopen("/proc/sys/kernel/osrelease", "r");
             if (kernel == NULL) return;
         if (fgets(KRNLine, sizeof(KRNLine), kernel) != NULL) {
-        printf(CLR_KEY " KernelCORE:" CLR_RESET " %s\n", KRNLine);
+        printf(CLR_KEY " KernelCORE:" CLR_RESET " %s", KRNLine);
 
         }
     fclose(kernel);
@@ -98,6 +98,7 @@ void RAMfetchFree() {
 }
 
 void GPUFetch() {
+
     struct pci_access *pacc = pci_alloc();
     pci_init(pacc);
     pci_scan_bus(pacc);
@@ -108,9 +109,27 @@ void GPUFetch() {
     pci_lookup_name(pacc, namebuf, sizeof(namebuf),
                 PCI_LOOKUP_VENDOR | PCI_LOOKUP_DEVICE,
                 dev->vendor_id, dev->device_id);
-                printf(CLR_KEY " GPU:" CLR_RESET " %s\n", namebuf);
-}
+                
+                char *start = namebuf;
+                char *open = strrchr(namebuf, '[');
+                if (open != NULL) {
+                     start = open + 1;
+                }
+
+                char *close = strchr(start, ']');
+                if (close != NULL) {
+                *close = '\0';
+                }
+
+            if (strlen(start) > MAX_GPU_LEN) {
+                strcpy(start + MAX_GPU_LEN - 3, "...");
+            } 
+
+            printf(CLR_KEY " GPU:" CLR_RESET " %s\n", start);
+            break;
+            }
 
 }
 pci_cleanup(pacc);
 }
+
